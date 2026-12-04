@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
+    "file": "sipri-milex-database.xlsx",
+    "retrieved": "2026-12-04",
+    "bytes": 922552,
+    "sha256": "6cc3a30b1064f9f02e60236667eef82e08cad42910ce630909d004ad2c398a9d"
+  },
+  {
+    "url": "https://www.sipri.org/databases/milex",
+    "file": "sipri-milex-page.html",
+    "retrieved": "2026-12-04",
+    "bytes": 38159,
+    "sha256": "b39408dc5bc44baa55fad38bf97e1cf300eecdb00b89d6a5daf1d60dfef383a9",
+    "note": "script blocks emptied"
+  },
+  {
+    "url": "https://www.sipri.org/databases/terms",
+    "file": "sipri-terms-and-conditions.html",
+    "retrieved": "2026-12-04",
+    "bytes": 41026,
+    "sha256": "9e09fae6a21349e336e7f84d45b86c92330eecf5b3c1e4f21356c8dd83384f43",
+    "note": "script blocks emptied"
+  }
+]
