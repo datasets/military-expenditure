@@ -506,7 +506,11 @@
         "marginLeft": 56,
         "x": {
           "tickFormat": "d",
-          "label": "Year"
+          "label": "Year",
+          "domain": [
+            1988,
+            2025
+          ]
         },
         "y": {
           "tickFormat": ".1f",
@@ -514,7 +518,7 @@
           "label": "% of GDP",
           "domain": [
             0,
-            10
+            6
           ]
         },
         "marks": [
