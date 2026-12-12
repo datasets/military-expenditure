@@ -1,7 +1,7 @@
 {
   "name": "military-expenditure",
   "title": "Military Spending by Country",
-  "description": "Military spending by country since 1949: total, per person, as a share of GDP and of government budgets. The world spent about $2.8 trillion in 2025 (2024 prices), over double the 1998 low.",
+  "description": "The world spent a record $2.8 trillion on the military in 2025, more than double the low of 1998. Military spending for each country since 1949, in dollars, per person and as a share of GDP and government budgets, from SIPRI.",
   "status": "monitored",
   "keywords": [
     "military spending",
@@ -243,8 +243,8 @@
   "views": [
     {
       "name": "world-total",
-      "title": "World military spending since 1988",
-      "description": "Total military spending in constant 2024 dollars. It fell from $1.8 trillion in 1988 to $1.2 trillion in 1998, then climbed to about $2.8 trillion in 2025, the highest in the series and up every year since 2014.",
+      "title": "World military spending hit a record $2.8 trillion in 2025",
+      "description": "Constant 2024 dollars. Spending fell to $1.2 trillion in 1998 after the Cold War, then more than doubled; it has risen every year since 2014.",
       "resourceName": "regional-totals",
       "specType": "plot",
       "spec": {
@@ -360,144 +360,123 @@
     },
     {
       "name": "big-three",
-      "title": "Military spending: United States, China and Russia",
-      "description": "Constant 2024 dollars. The United States spent about $930 billion in 2025, nearly twice China and Russia combined. China's $335 billion is eight times its 2000 level; Russia's $158 billion is more than double its 2021 level.",
-      "resourceName": "spending-by-country",
-      "specType": "plot",
+      "title": "The US spends nearly twice as much as China and Russia combined",
+      "description": "Constant 2024 dollars. The United States spent about $930 billion in 2025. China's $335 billion is eight times its 2000 level; Russia's $158 billion is more than double its 2021 level.",
+      "resources": [
+        "spending-by-country"
+      ],
+      "specType": "vega-lite",
       "spec": {
-        "height": 400,
-        "marginLeft": 56,
-        "x": {
-          "tickFormat": "d",
-          "label": "Year"
-        },
-        "y": {
-          "tickFormat": ",d",
-          "grid": true,
-          "label": "US$ million, constant 2024",
-          "domain": [
-            0,
-            1100000
-          ]
-        },
-        "marks": [
+        "width": "container",
+        "height": 380,
+        "transform": [
           {
-            "type": "line",
-            "x": "year",
-            "y": "value",
-            "stroke": "#8b929d",
-            "sort": "year",
-            "filter": [
-              {
-                "field": "measure",
-                "eq": "constant_usd"
-              },
-              {
-                "field": "country",
-                "eq": "China"
-              },
-              {
-                "field": "value",
-                "notNull": true
-              }
-            ]
+            "filter": "datum.measure === 'constant_usd' && isValid(datum.value) && datum.value !== '' && (datum.country === 'United States of America' || datum.country === 'China' || datum.country === 'Russia')"
           },
           {
-            "type": "line",
-            "x": "year",
-            "y": "value",
-            "stroke": "#8b929d",
-            "sort": "year",
-            "filter": [
-              {
-                "field": "measure",
-                "eq": "constant_usd"
-              },
-              {
-                "field": "country",
-                "eq": "Russia"
-              },
-              {
-                "field": "value",
-                "notNull": true
-              }
-            ]
+            "calculate": "datum.value / 1000",
+            "as": "billions"
           },
           {
-            "type": "line",
-            "x": "year",
-            "y": "value",
-            "stroke": "#111827",
-            "sort": "year",
-            "filter": [
-              {
-                "field": "measure",
-                "eq": "constant_usd"
+            "calculate": "datum.country === 'United States of America' ? 'United States' : datum.country",
+            "as": "Country"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line"
+            },
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative",
+                "axis": {
+                  "title": null,
+                  "format": "d"
+                }
               },
-              {
-                "field": "country",
-                "eq": "United States of America"
+              "y": {
+                "field": "billions",
+                "type": "quantitative",
+                "axis": {
+                  "title": "US$ billion, constant 2024",
+                  "format": ",d"
+                }
               },
-              {
-                "field": "value",
-                "notNull": true
-              }
-            ]
+              "color": {
+                "field": "Country",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "United States",
+                    "China",
+                    "Russia"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#8b929d"
+                  ]
+                },
+                "legend": null
+              },
+              "detail": {
+                "field": "Country"
+              },
+              "tooltip": [
+                {
+                  "field": "Country"
+                },
+                {
+                  "field": "year",
+                  "title": "Year"
+                },
+                {
+                  "field": "billions",
+                  "title": "US$ billion",
+                  "format": ",.0f"
+                }
+              ]
+            }
           },
           {
-            "type": "text",
-            "staticData": [
+            "transform": [
               {
-                "year": 2025,
-                "value": 929163,
-                "label": "United States $930 billion"
+                "filter": "datum.year === 2025"
+              },
+              {
+                "calculate": "datum.Country + ' $' + format(datum.billions, ',.0f') + ' billion'",
+                "as": "label"
               }
             ],
-            "x": "year",
-            "y": "value",
-            "text": "label",
-            "dy": -10,
-            "dx": 0,
-            "textAnchor": "end"
-          },
-          {
-            "type": "text",
-            "staticData": [
-              {
-                "year": 2025,
-                "value": 335018,
-                "label": "China $335 billion"
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": -10,
+              "fontSize": 11,
+              "color": "#555"
+            },
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "billions",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "label"
               }
-            ],
-            "x": "year",
-            "y": "value",
-            "text": "label",
-            "dy": -10,
-            "dx": 0,
-            "textAnchor": "end"
-          },
-          {
-            "type": "text",
-            "staticData": [
-              {
-                "year": 2025,
-                "value": 158236,
-                "label": "Russia $158 billion"
-              }
-            ],
-            "x": "year",
-            "y": "value",
-            "text": "label",
-            "dy": 14,
-            "dx": 0,
-            "textAnchor": "end"
+            }
           }
         ]
       }
     },
     {
       "name": "share-of-gdp",
-      "title": "Military spending as a share of GDP",
+      "title": "Poland now spends the biggest share of GDP on its military in NATO",
       "description": "Poland spent 4.5% of its GDP on the military in 2025, the most in NATO (Latvia 3.6%, the US 3.1%); Germany and the UK spent 2.3%. NATO allies pledged in 2025 to reach 3.5% of GDP on core defence by 2035.",
       "resourceName": "spending-by-country",
       "specType": "plot",
