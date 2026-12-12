@@ -394,6 +394,13 @@
                 "axis": {
                   "title": null,
                   "format": "d"
+                },
+                "scale": {
+                  "domain": [
+                    1949,
+                    2025
+                  ],
+                  "nice": false
                 }
               },
               "y": {
@@ -446,7 +453,7 @@
                 "filter": "datum.year === 2025"
               },
               {
-                "calculate": "datum.Country + ' $' + format(datum.billions, ',.0f') + ' billion'",
+                "calculate": "datum.Country === 'United States' ? 'United States $930 billion' : datum.Country + ' $' + format(datum.billions, ',.0f') + ' billion'",
                 "as": "label"
               }
             ],
