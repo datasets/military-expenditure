@@ -9,6 +9,10 @@ The world spent about $2.8 trillion (in constant 2024 dollars) on its militaries
 - **Ukraine spends 40% of its GDP on its military**, and 63% of government spending, by far the highest. Russia spends 7.5% of GDP and 20% of its government's budget.
 - **Per person, Israel leads** at about $5,100 a year, ahead of Norway ($3,000), Singapore ($3,000) and the US ($2,800).
 
+## Stories from this data
+
+- [Small for donors, big for Ukraine: the West's military aid in numbers](https://datahub.io/blog/west-military-aid-ukraine): Over nearly five years, military aid to Ukraine came to under half of one percent of a single year's GDP for the countries that gave it.
+
 ## Data
 
 One row per country, year and measure, from SIPRI's Excel workbook (v1.2, revised 27 April 2026), retrieved 2026-12-04. Four tables in `data/`:
