@@ -11,6 +11,7 @@ The world spent about $2.8 trillion (in constant 2024 dollars) on its militaries
 
 ## Stories from this data
 
+- [US foreign aid vs military spending in 2025: $1 to $24](https://datahub.io/blog/us-aid-vs-military-2025): The US spent $37.5 billion on economic foreign aid in fiscal 2025 and $916 billion on national defense: $24 on defense for every $1 of aid, up from $19 a year earlier. A whole year of aid would pay for about 15 days of defense.
 - [Small for donors, big for Ukraine: the West's military aid in numbers](https://datahub.io/blog/west-military-aid-ukraine): Over nearly five years, military aid to Ukraine came to under half of one percent of a single year's GDP for the countries that gave it.
 
 ## Data
